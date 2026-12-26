@@ -1,0 +1,63 @@
+{% extends 'secretary/base.html' %}
+{% block title %}Dashboard{% endblock %}
+{% block heading %}Secretary Dashboard{% endblock %}
+{% block content %}
+<section class="page-intro">
+    <span class="page-tag">SECRETARY PORTAL</span>
+    <h1>Welcome, {{ request.user.username }}!</h1>
+    <p>Manage documents submitted by visitors and customers.</p>
+</section>
+<div class="customer-stats">
+    <div class="customer-stat-card">
+        <span class="stat-symbol">↓</span>
+        <p>Incoming Documents</p>
+        <h2>0</h2>
+        <small>Awaiting review</small>
+    </div>
+    <div class="customer-stat-card">
+        <span class="stat-symbol">↑</span>
+        <p>Sent Documents</p>
+        <h2>0</h2>
+        <small>Shared with customers</small>
+    </div>
+    <div class="customer-stat-card">
+        <span class="stat-symbol">▤</span>
+        <p>Total Customers</p>
+        <h2>0</h2>
+        <small>Registered customers</small>
+    </div>
+</div>
+<section class="portal-panel">
+    <h2>Secretary Quick Actions</h2>
+    <div class="quick-action-grid">
+        <a href="{% url 'secretary_incoming' %}" class="quick-action">
+            <span>↓</span>
+            <strong>Incoming Documents</strong>
+            <small>Review newly submitted documents</small>
+        </a>
+        <a href="{% url 'secretary_customers' %}" class="quick-action">
+            <span>▤</span>
+            <strong>Customer Documents</strong>
+            <small>Manage customer files</small>
+        </a>
+        <a href="{% url 'secretary_send' %}" class="quick-action">
+            <span>↑</span>
+            <strong>Send Documents</strong>
+            <small>Share documents with customers</small>
+        </a>
+        <a href="{% url 'secretary_history' %}" class="quick-action">
+            <span>◷</span>
+            <strong>Document History</strong>
+            <small>Track document activities</small>
+        </a>
+    </div>
+</section>
+<section class="portal-panel">
+    <h2>Recent Activities</h2>
+    <div class="portal-empty">
+        <span>▤</span>
+        <h3>No Recent Activities</h3>
+        <p>Document activities will appear here.</p>
+    </div>
+</section>
+{% endblock %}

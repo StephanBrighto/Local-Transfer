@@ -1,0 +1,142 @@
+{% extends 'secretary/base.html' %}
+{% block title %}Incoming Documents{% endblock %}
+{% block heading %}Incoming Documents{% endblock %}
+{% block content %}
+<section class="page-intro">
+    <h1>Incoming Documents</h1>
+    <p>Review documents submitted by visitors and customers.</p>
+</section>
+<section class="portal-panel">
+    <div class="panel-heading">
+        <div>
+            <h2>Received Files</h2>
+            <p>All submitted documents will appear here.</p>
+        </div>
+    </div>
+    <div class="document-toolbar">
+        <input type="search" placeholder="Search documents..." class="portal-search">
+        <select class="portal-select">
+            <option>All Sources</option>
+            <option>Visitors</option>
+            <option>Customers</option>
+        </select>
+    </div>
+    <div class="portal-empty">
+        <span>↓</span>
+        <h3>No Incoming Documents</h3>
+         <p>Newly submitted documents will appear here.</p>
+    </div>
+</section>
+
+
+<section class="portal-panel">
+
+    <h2>Documents Received</h2>
+
+    {% for document in documents %}
+
+        <div class="selected-file">
+
+            <div>
+                <strong>{{ document.title }}</strong>
+
+                <p>{{ document.original_filename }}</p>
+
+                <small>
+                    From: {{ document.sender.username }}
+                </small>
+
+                <br>
+
+                <small>
+                    {{ document.created_at|date:"d M Y, H:i" }}
+                </small>
+            </div>
+
+            <a href="{% url 'document_download' document.id %}">
+                Download
+            </a>
+
+        </div>
+
+    {% empty %}
+
+        <div class="portal-empty">
+            <h3>No Documents Received</h3>
+            <p>Documents sent by customers will appear here.</p>
+        </div>
+
+    {% endfor %}
+
+</section>
+
+
+<section class="portal-panel">
+
+    <h2>Incoming Documents</h2>
+
+    <p>
+        You have {{ incoming_count }} incoming document(s).
+    </p>
+
+    {% for document in documents %}
+
+        <div class="selected-file">
+
+            <div>
+
+                <strong>{{ document.title }}</strong>
+
+                <p>
+                    {{ document.original_filename }}
+                </p>
+
+                <small>
+                    From Customer:
+                    {{ document.sender.username }}
+                </small>
+
+                <br>
+
+                <small>
+                    Received:
+                    {{ document.created_at|date:"d M Y, H:i" }}
+                </small>
+
+                <br>
+
+                <strong>New Incoming File</strong>
+
+            </div>
+
+            <div class="document-actions">
+
+                <a href="{% url 'document_download' document.id %}">
+                    Download
+                </a>
+
+                <a href="{% url 'document_preview' document.id %}"
+                   target="_blank">
+                    Open / Print
+                </a>
+
+            </div>
+
+        </div>
+
+    {% empty %}
+
+        <div class="portal-empty">
+
+            <h3>No Incoming Documents</h3>
+
+            <p>
+                Documents sent by customers will appear here.
+            </p>
+
+        </div>
+
+    {% endfor %}
+
+</section>
+{% endblock %}

@@ -1,0 +1,31 @@
+{% extends 'secretary/base.html' %}
+{% block title %}Document History{% endblock %}
+{% block heading %}Document History{% endblock %}
+{% block content %}
+<section class="page-intro">
+    <h1>Document History</h1>
+    <p>Monitor document activities across the system.</p>
+</section>
+<section class="portal-panel">
+    <div class="panel-heading">
+        <div>
+            <h2>Activity Records</h2>
+            <p>Records of received and sent documents.</p>
+        </div>
+    </div>
+    <div class="document-toolbar">
+        <input type="search" placeholder="Search activity..." class="portal-search">
+        <select class="portal-select">
+            <option>All Activities</option>
+            <option>Uploaded</option>
+            <option>Sent</option>
+            <option>Deleted</option>
+        </select>
+    </div>
+    <div class="portal-empty">
+        <span>◷</span>
+        <h3>No Activity Records</h3>
+        <p>Document history will appear here.</p>
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,140 @@
+{% extends 'customer/base.html' %}
+{% block title %}Dashboard{% endblock %}
+{% block heading %}Customer Dashboard{% endblock %}
+{% block content %}
+<section class="page-intro">
+    <span class="page-tag">CUSTOMER PORTAL</span>
+    <h1>Hello, {{ request.user.username }}!</h1>
+    <p>Welcome to your personal document management dashboard.</p>
+</section>
+<div class="customer-stats">
+    <div class="customer-stat-card">
+        <span class="stat-symbol">↑</span>
+        <p>My Uploads</p>
+        <h2>0</h2>
+        <small>Documents submitted</small>
+    </div>
+    <div class="customer-stat-card">
+        <span class="stat-symbol">↓</span>
+        <p>Received Documents</p>
+        <h2>0</h2>
+        <small>Files from secretary</small>
+    </div>
+    <div class="customer-stat-card">
+        <span class="stat-symbol">▤</span>
+        <p>Total Documents</p>
+        <h2>0</h2>
+        <small>Your document records</small>
+    </div>
+</div>
+<section class="portal-panel">
+    <div class="panel-heading">
+        <div>
+            <h2>Quick Actions</h2>
+            <p>Choose what you want to do.</p>
+        </div>
+    </div>
+    <div class="quick-action-grid">
+        <a href="{% url 'customer_upload' %}" class="quick-action">
+            <span>↑</span>
+            <strong>Upload Documents</strong>
+            <small>Send files to the secretary</small>
+        </a>
+        <a href="{% url 'customer_documents' %}" class="quick-action">
+            <span>▤</span>
+            <strong>My Documents</strong>
+            <small>Manage your uploaded files</small>
+        </a>
+        <a href="{% url 'customer_received' %}" class="quick-action">
+            <span>↓</span>
+            <strong>Received Documents</strong>
+            <small>Access files sent to you</small>
+        </a>
+        <a href="{% url 'customer_profile' %}" class="quick-action">
+            <span>♙</span>
+            <strong>My Profile</strong>
+            <small>View your account information</small>
+        </a>
+    </div>
+</section>
+<section class="portal-panel">
+    <h2>Recent Activity</h2>
+    <div class="portal-empty">
+        <span>▤</span>
+        <h3>No Recent Activity</h3>
+        <p>Your document activities will appear here.</p>
+    </div>
+</section>
+
+
+<section class="portal-panel">
+
+    <h2>My Sent Documents</h2>
+
+    {% for document in sent_documents %}
+
+        <div class="selected-file">
+
+            <div>
+                <strong>{{ document.title }}</strong>
+
+                <p>{{ document.original_filename }}</p>
+
+                <small>
+                    Sent to: {{ document.recipient.username }}
+                </small>
+
+                <br>
+
+                <small>
+                    {{ document.created_at|date:"d M Y, H:i" }}
+                </small>
+            </div>
+
+            <a href="{% url 'document_download' document.id %}">
+                Download
+            </a>
+
+        </div>
+
+    {% empty %}
+
+        <p>You have not sent any documents yet.</p>
+
+    {% endfor %}
+
+</section>
+
+
+<section class="portal-panel">
+
+    <h2>Documents Received</h2>
+
+    {% for document in received_documents %}
+
+        <div class="selected-file">
+
+            <div>
+                <strong>{{ document.title }}</strong>
+
+                <p>{{ document.original_filename }}</p>
+
+                <small>
+                    From: {{ document.sender.username }}
+                </small>
+            </div>
+
+            <a href="{% url 'document_download' document.id %}">
+                Download
+            </a>
+
+        </div>
+
+    {% empty %}
+
+        <p>You have not received any documents yet.</p>
+
+    {% endfor %}
+
+</section>
+{% endblock %}

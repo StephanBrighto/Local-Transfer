@@ -1,0 +1,38 @@
+{% extends 'admin_portal/base.html' %}
+{% block title %}System Details{% endblock %}
+{% block heading %}System Details{% endblock %}
+{% block content %}
+<section class="page-intro">
+    <h1>System Information</h1>
+    <p>View information about the LocalTransfer application.</p>
+</section>
+<section class="portal-panel">
+    <h2>Application Details</h2>
+    <div class="system-details">
+        <div>
+            <label>Application Name</label>
+            <strong>LocalTransfer</strong>
+        </div>
+        <div>
+            <label>Application Type</label>
+            <strong>Local Network File Sharing System</strong>
+        </div>
+        <div>
+            <label>Framework</label>
+            <strong>Django</strong>
+        </div>
+        <div>
+            <label>Database</label>
+            <strong>SQLite (development configuration)</strong>
+        </div>
+        <div>
+            <label>Application Version</label>
+            <strong>1.0</strong>
+        </div>
+        <div>
+            <label>System Status</label>
+            <strong class="system-active">Interface Active</strong>
+             </div>
+    </div>
+</section>
+{% endblock %}

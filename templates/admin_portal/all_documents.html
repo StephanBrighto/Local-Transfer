@@ -1,0 +1,33 @@
+{% extends 'admin_portal/base.html' %}
+{% block title %}All Documents{% endblock %}
+{% block heading %}All Documents{% endblock %}
+{% block content %}
+<section class="page-intro">
+    <h1>System Documents</h1>
+    <p>View document records across LocalTransfer.</p>
+</section>
+<section class="portal-panel">
+    <div class="panel-heading">
+        <div>
+            <h2>All Document Records</h2>
+            <p>Documents submitted and distributed through the system.</p>
+        </div>
+    </div>
+    <div class="document-toolbar">
+        <input type="search" class="portal-search"
+               placeholder="Search documents...">
+        <select class="portal-select">
+            <option>All Document Types</option>
+            <option>PDF</option>
+            <option>Word</option>
+            <option>Excel</option>
+            <option>Images</option>
+        </select>
+    </div>
+    <div class="portal-empty">
+        <span>▤</span>
+        <h3>No Documents Available</h3>
+        <p>System document records will appear here.</p>
+    </div>
+</section>
+{% endblock %}

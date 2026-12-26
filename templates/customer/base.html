@@ -1,0 +1,61 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Customer Portal{% endblock %} | LocalTransfer</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body class="portal-body">
+<div class="portal-layout">
+    <aside class="portal-sidebar">
+        <a href="{% url 'customer' %}" class="portal-brand">
+            <span class="brand-icon">LT</span>
+            <span>LocalTransfer</span>
+        </a>
+        <p class="sidebar-label">CUSTOMER MENU</p>
+        <nav class="portal-nav">
+            <a href="{% url 'customer' %}" class="portal-link {% if active_page == 'dashboard' %}active{% endif %}">
+                <span>⌂</span> Dashboard
+            </a>
+            <a href="{% url 'customer_upload' %}" class="portal-link {% if active_page == 'upload' %}active{% endif %}">
+                <span>↑</span> Upload Documents
+            </a>
+            <a href="{% url 'customer_documents' %}" class="portal-link {% if active_page == 'documents' %}active{% endif %}">
+                <span>▤</span> My Documents
+            </a>
+            <a href="{% url 'customer_received' %}" class="portal-link {% if active_page == 'received' %}active{% endif %}">
+                <span>↓</span> Received Documents
+            </a>
+            <a href="{% url 'customer_profile' %}" class="portal-link {% if active_page == 'profile' %}active{% endif %}">
+                <span>♙</span> My Profile
+            </a>
+        </nav>
+        <div class="portal-sidebar-bottom">
+            <a href="{% url 'logout' %}" class="portal-link logout-link">
+                <span>↪️</span> Logout
+            </a>
+            <p>LocalTransfer © 2026</p>
+        </div>
+    </aside>
+    <main class="portal-main">
+        <header class="portal-topbar">
+            <div>
+                <h2>{% block heading %}Customer Dashboard{% endblock %}</h2>
+                <p>Manage your documents securely.</p>
+            </div>
+            <div class="portal-user">
+                <div class="portal-avatar">
+                    {{ request.user.username|first|upper }}
+                </div>
+                <span>{{ request.user.username }}</span>
+            </div>
+        </header>
+        <div class="portal-content">
+            {% block content %}{% endblock %}
+        </div>
+    </main>
+</div>
+</body>
+</html>

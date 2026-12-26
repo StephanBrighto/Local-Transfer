@@ -1,0 +1,79 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LocalTransfer | Visitor</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+<nav class="navbar">
+    <div class="nav-brand">
+        <div class="brand-icon">LT</div>
+        <span>LocalTransfer</span>
+    </div>
+    <a href="{% url 'login' %}" class="nav-link">Back to Login</a>
+</nav>
+<main class="dashboard-container">
+    <div class="welcome-section">
+        <span class="status-label">VISITOR ACCESS</span>
+        <h1>Welcome, Visitor!</h1>
+        <p>
+            Send your documents securely to the secretary
+            through our local network.
+        </p>
+    </div>
+    <section class="upload-card">
+        <div class="upload-icon">☁️</div>
+        <h2>Upload Your Documents</h2>
+        <p>
+            Select the documents you want to send.
+            Multiple files are supported.
+        </p>
+        <form>
+            {% csrf_token %}
+            <label for="visitor-files" class="upload-area">
+                <span class="large-icon">＋</span>
+                <strong>Choose Files</strong>
+                <span>Click here to select your documents</span>
+                <small>PDF, Word, Excel, PowerPoint and Images</small>
+            </label>
+            <input type="file" id="visitor-files"
+                   name="files" multiple hidden>
+            <div id="visitor-file-list" class="file-list"></div>
+            <button type="button" class="primary-btn"
+                    onclick="alert('Upload functionality will be connected in the next development stage.')">
+                Send Documents
+            </button>
+        </form>
+    </section>
+    <div class="information-card">
+        <span>🔒</span>
+        <div>
+            <strong>Visitor Privacy</strong>
+            <p>
+                Visitors can submit documents but cannot access
+                or download documents belonging to customers.
+            </p>
+        </div>
+    </div>
+</main>
+<footer class="main-footer">
+    © 2026 LocalTransfer. All rights reserved.
+</footer>
+<script>
+const visitorInput = document.getElementById('visitor-files');
+const visitorList = document.getElementById('visitor-file-list');
+visitorInput.addEventListener('change', function () {
+    visitorList.innerHTML = '';
+    Array.from(this.files).forEach(file => {
+        const item = document.createElement('div');
+        item.className = 'file-item';
+        item.textContent = '📄 ' + file.name;
+        visitorList.appendChild(item);
+    });
+});
+</script>
+</body>
+</html>

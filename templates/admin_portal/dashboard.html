@@ -1,0 +1,66 @@
+{% extends 'admin_portal/base.html' %}
+{% block title %}Dashboard{% endblock %}
+{% block heading %}Admin Dashboard{% endblock %}
+{% block content %}
+<section class="page-intro">
+    <span class="page-tag">SYSTEM ADMINISTRATION</span>
+    <h1>Welcome, Administrator!</h1>
+    <p>Monitor and manage all LocalTransfer activities from one place.</p>
+</section>
+<div class="customer-stats">
+    <div class="customer-stat-card">
+        <span class="stat-symbol">♙</span>
+        <p>Total Customers</p>
+        <h2>{{ customer_count|default:"0" }}</h2>
+        <small>Registered customer accounts</small>
+    </div>
+    <div class="customer-stat-card">
+        <span class="stat-symbol">♧</span>
+        <p>Total Secretaries</p>
+        <h2>{{ secretary_count|default:"0" }}</h2>
+        <small>Secretary accounts</small>
+    </div>
+    <div class="customer-stat-card">
+        <span class="stat-symbol">▤</span>
+        <p>Total Documents</p>
+        <h2>{{ document_count|default:"0" }}</h2>
+        <small>Documents stored in the system</small>
+    </div>
+</div>
+<section class="portal-panel">
+    <h2>Administration Quick Actions</h2>
+    <div class="quick-action-grid">
+        <a href="{% url 'admin_customers' %}" class="quick-action">
+            <span>♙</span>
+            <strong>Manage Customers</strong>
+            <small>View and manage customer accounts</small>
+        </a>
+        <a href="{% url 'admin_secretaries' %}" class="quick-action">
+            <span>♧</span>
+            <strong>Manage Secretaries</strong>
+            <small>Manage secretary accounts</small>
+        </a>
+        <a href="{% url 'admin_documents' %}" class="quick-action">
+            <span>▤</span>
+            <strong>All Documents</strong>
+            <small>View system document records</small>
+        </a>
+        <a href="{% url 'admin_history' %}" class="quick-action">
+            <span>◷</span>
+            <strong>Document History</strong>
+            <small>Monitor system activities</small>
+        </a>
+    </div>
+</section>
+<section class="portal-panel">
+    <h2>System Status</h2>
+    <div class="system-status">
+        <span class="status-dot"></span>
+        <strong>LocalTransfer Interface Active</strong>
+    </div>
+    <p class="panel-description">
+        System activity monitoring and document statistics will be connected
+        to the database in the backend development stage.
+    </p>
+</section>
+{% endblock %}

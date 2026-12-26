@@ -1,0 +1,47 @@
+{% extends 'admin_portal/base.html' %}
+{% block title %}Manage Customers{% endblock %}
+{% block heading %}Manage Customers{% endblock %}
+{% block content %}
+<section class="page-intro">
+    <h1>Customer Management</h1>
+    <p>View and manage registered customer accounts.</p>
+</section>
+<section class="portal-panel">
+    <div class="panel-heading">
+        <div>
+            <h2>Registered Customers</h2>
+            <p>Customer accounts in LocalTransfer.</p>
+        </div>
+    </div>
+    <div class="document-toolbar">
+        <input type="search" class="portal-search"
+               placeholder="Search customers...">
+    </div>
+    <div class="admin-table-wrapper">
+        <table class="admin-table">
+            <thead>
+                <tr>
+                    <th>Username</th>
+                    <th>Email</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for customer in customers %}
+                <tr>
+                    <td>{{ customer.username }}</td>
+                    <td>{{ customer.email|default:"Not provided" }}</td>
+                    <td><span class="table-status">Registered</span></td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="3" class="table-empty">
+                        No customer accounts found.
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</section>
+{% endblock %}

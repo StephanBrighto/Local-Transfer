@@ -1,0 +1,25 @@
+{% extends 'customer/base.html' %}
+{% block title %}My Documents{% endblock %}
+{% block heading %}My Documents{% endblock %}
+{% block content %}
+<section class="page-intro">
+    <h1>My Documents</h1>
+    <p>View and manage documents you have submitted.</p>
+</section>
+<section class="portal-panel">
+    <div class="panel-heading">
+        <div>
+            <h2>Uploaded Documents</h2>
+            <p>Your personal document records.</p>
+        </div>
+        <a href="{% url 'customer_upload' %}" class="small-primary-btn">
+            + Upload New
+        </a>
+    </div>
+    <div class="portal-empty">
+        <span>▤</span>
+        <h3>No Documents Found</h3>
+        <p>Your uploaded documents will appear here.</p>
+    </div>
+</section>
+{% endblock %}

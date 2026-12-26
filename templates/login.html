@@ -1,0 +1,51 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LocalTransfer | Login</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body class="login-body">
+<div class="login-container">
+    <div class="brand">
+        <div class="brand-icon">LT</div>
+        <h1>LocalTransfer</h1>
+        <p>Local Network File Sharing System</p>
+    </div>
+    <div class="login-card">
+        <h2>Welcome Back!</h2>
+        <p class="subtitle">Sign in to access your documents.</p>
+        {% if messages %}
+            {% for message in messages %}
+                <div class="error-message">{{ message }}</div>
+            {% endfor %}
+        {% endif %}
+        <form method="POST">
+            {% csrf_token %}
+            <label>Username</label>
+            <input type="text" name="username"
+                   placeholder="Enter your username" required>
+            <label>Password</label>
+            <input type="password" name="password"
+                   placeholder="Enter your password" required>
+            <button type="submit" class="primary-btn">
+                Sign In
+            </button>
+        </form>
+        <div class="separator">OR</div>
+        <a href="{% url 'visitor' %}" class="visitor-btn">
+            Continue as Visitor
+        </a>
+        <p class="register-text">
+            Don't have an account?
+            <span>Contact the secretary to register.</span>
+        </p>
+    </div>
+    <p class="footer-text">
+        Secure Local Network Document Sharing
+    </p>
+</div>
+</body>
+</html>

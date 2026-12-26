@@ -1,0 +1,124 @@
+{% extends 'customer/base.html' %}
+
+{% block title %}Upload Documents{% endblock %}
+{% block heading %}Upload Documents{% endblock %}
+
+{% block content %}
+
+<section class="page-intro">
+    <h1>Send a Document</h1>
+    <p>Choose a secretary and upload your document.</p>
+</section>
+
+<section class="portal-panel upload-page-panel">
+
+    <form method="POST"
+          action="{% url 'customer_upload' %}"
+          enctype="multipart/form-data">
+
+        {% csrf_token %}
+
+        <label class="portal-form-label">Document Title</label>
+        <input type="text" name="title"
+               class="portal-form-control"
+               placeholder="Enter document title" required>
+
+        <label class="portal-form-label">Select Secretary</label>
+        <select name="recipient"
+                class="portal-form-control" required>
+            <option value="">Choose a secretary</option>
+            {% for secretary in secretaries %}
+                <option value="{{ secretary.id }}">
+                    {{ secretary.username }}
+                </option>
+            {% endfor %}
+        </select>
+
+        <label class="portal-form-label">Choose Document</label>
+        <input type="file" name="file"
+               class="portal-form-control" required>
+
+        <button type="submit" class="portal-primary-btn">
+            Send Document
+        </button>
+
+    </form>
+
+    {% if messages %}
+    {% for message in messages %}
+        <div class="portal-panel">
+            <strong>{{ message }}</strong>
+        </div>
+    {% endfor %}
+{% endif %}
+
+
+<section class="portal-panel">
+
+    <h2>Uploaded Documents</h2>
+
+    {% for document in sent_documents %}
+
+        <div class="selected-file">
+
+            <div>
+                <strong>{{ document.title }}</strong>
+
+                <p>
+                    File: {{ document.original_filename }}
+                </p>
+
+                <small>
+                    Sent to: {{ document.recipient.username }}
+                </small>
+
+                <br>
+
+                <small>
+                    Uploaded:
+                    {{ document.created_at|date:"d M Y, H:i" }}
+                </small>
+            </div>
+
+            <span>Uploaded Successfully</span>
+
+        </div>
+
+    {% empty %}
+
+        <p>No documents uploaded yet.</p>
+
+    {% endfor %}
+
+</section>
+
+    {% if messages %}
+        {% for message in messages %}
+            <p>{{ message }}</p>
+        {% endfor %}
+    {% endif %}
+
+</section>
+
+{% endblock %}
+
+<form method="POST" enctype="multipart/form-data">
+
+    {% csrf_token %}
+
+    <input type="text" name="title" required>
+
+    <select name="recipient" required>
+        {% for secretary in secretaries %}
+            <option value="{{ secretary.id }}">
+                {{ secretary.username }}
+            </option>
+        {% endfor %}
+    </select>
+
+    <input type="file" name="file" required>
+
+    <button type="submit">Send Document</button>
+
+
+</form>
