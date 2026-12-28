@@ -1,0 +1,83 @@
+{% extends 'customer/base.html' %}
+
+{% block title %}Received Documents{% endblock %}
+{% block heading %}Received Documents{% endblock %}
+
+{% block content %}
+
+<section class="page-intro">
+    <h1>Received Documents</h1>
+    <p>Access documents sent to you by the secretary.</p>
+</section>
+
+<section class="portal-panel">
+
+    <div class="panel-heading">
+        <div>
+            <h2>Documents Received</h2>
+            <p>Files shared with your account.</p>
+        </div>
+    </div>
+
+    {% for document in documents %}
+
+        <div class="selected-file">
+
+            <div>
+                <h3>{{ document.title }}</h3>
+
+                <p>
+                    File: {{ document.original_filename }}
+                </p>
+
+                <small>
+                    From:
+                    {% if document.sender %}
+                        {{ document.sender.username }}
+                    {% else %}
+                        Unknown sender
+                    {% endif %}
+                </small>
+
+                <br>
+
+                <small>
+                    Received: {{ document.created_at|date:"d M Y, H:i" }}
+                </small>
+            </div>
+
+            <div class="document-actions">
+
+                <a href="{% url 'document_download' document.id %}"
+                   class="primary-btn">
+                    Download
+                </a>
+
+                <form method="POST"
+                      action="{% url 'customer_delete_document' document.id %}"
+                      onsubmit="return confirm('Are you sure you want to delete this document?');">
+
+                    {% csrf_token %}
+
+                    <button type="submit" class="delete-btn">
+                        Delete
+                    </button>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    {% empty %}
+
+        <div class="portal-empty">
+            <h3>No Documents Received</h3>
+            <p>Documents sent to your account will appear here.</p>
+        </div>
+
+    {% endfor %}
+
+</section>
+
+{% endblock %}

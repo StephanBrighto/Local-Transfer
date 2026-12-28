@@ -1,63 +1,143 @@
 {% extends 'secretary/base.html' %}
+
 {% block title %}Dashboard{% endblock %}
 {% block heading %}Secretary Dashboard{% endblock %}
+
 {% block content %}
+
 <section class="page-intro">
     <span class="page-tag">SECRETARY PORTAL</span>
     <h1>Welcome, {{ request.user.username }}!</h1>
     <p>Manage documents submitted by visitors and customers.</p>
 </section>
+
 <div class="customer-stats">
+
     <div class="customer-stat-card">
         <span class="stat-symbol">↓</span>
         <p>Incoming Documents</p>
-        <h2>0</h2>
-        <small>Awaiting review</small>
+        <h2>{{ incoming_count }}</h2>
+        <small>Documents received</small>
     </div>
+
     <div class="customer-stat-card">
         <span class="stat-symbol">↑</span>
         <p>Sent Documents</p>
-        <h2>0</h2>
+        <h2>{{ sent_count }}</h2>
         <small>Shared with customers</small>
     </div>
+
     <div class="customer-stat-card">
         <span class="stat-symbol">▤</span>
         <p>Total Customers</p>
-        <h2>0</h2>
+        <h2>{{ customer_count }}</h2>
         <small>Registered customers</small>
     </div>
+
 </div>
+
 <section class="portal-panel">
-    <h2>Secretary Quick Actions</h2>
+
+    <div class="panel-heading">
+        <div>
+            <h2>Secretary Quick Actions</h2>
+            <p>Choose an activity to manage.</p>
+        </div>
+    </div>
+
     <div class="quick-action-grid">
+
         <a href="{% url 'secretary_incoming' %}" class="quick-action">
             <span>↓</span>
             <strong>Incoming Documents</strong>
             <small>Review newly submitted documents</small>
         </a>
+
         <a href="{% url 'secretary_customers' %}" class="quick-action">
             <span>▤</span>
             <strong>Customer Documents</strong>
             <small>Manage customer files</small>
         </a>
+
         <a href="{% url 'secretary_send' %}" class="quick-action">
             <span>↑</span>
             <strong>Send Documents</strong>
             <small>Share documents with customers</small>
         </a>
+
         <a href="{% url 'secretary_history' %}" class="quick-action">
             <span>◷</span>
             <strong>Document History</strong>
             <small>Track document activities</small>
         </a>
+
     </div>
+
 </section>
+
 <section class="portal-panel">
-    <h2>Recent Activities</h2>
-    <div class="portal-empty">
-        <span>▤</span>
-        <h3>No Recent Activities</h3>
-        <p>Document activities will appear here.</p>
+
+    <div class="panel-heading">
+        <div>
+            <h2>Recent Activities</h2>
+            <p>Your five latest document activities.</p>
+        </div>
     </div>
+
+    {% for document in recent_documents %}
+
+        <div class="selected-file">
+
+            <div>
+                <strong>{{ document.title }}</strong>
+
+                <p>{{ document.original_filename }}</p>
+
+                {% if document.sender_id == request.user.id %}
+
+                    <small>
+                        Sent to: {{ document.recipient.username }}
+                    </small>
+
+                {% else %}
+
+                    <small>
+                        Received from:
+                        {% if document.is_visitor_upload %}
+                            {{ document.visitor_name }} (Visitor)
+                        {% elif document.sender %}
+                            {{ document.sender.username }}
+                        {% else %}
+                            Unknown sender
+                        {% endif %}
+                    </small>
+
+                {% endif %}
+
+                <br>
+
+                <small>
+                    {{ document.created_at|date:"d M Y, H:i" }}
+                </small>
+            </div>
+
+            <a href="{% url 'document_download' document.id %}"
+               class="primary-btn">
+                Download
+            </a>
+
+        </div>
+
+    {% empty %}
+
+        <div class="portal-empty">
+            <span>▤</span>
+            <h3>No Recent Activities</h3>
+            <p>Document activities will appear here.</p>
+        </div>
+
+    {% endfor %}
+
 </section>
+
 {% endblock %}

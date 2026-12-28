@@ -1,25 +1,121 @@
 {% extends 'customer/base.html' %}
+
 {% block title %}My Documents{% endblock %}
 {% block heading %}My Documents{% endblock %}
+
 {% block content %}
+
 <section class="page-intro">
     <h1>My Documents</h1>
     <p>View and manage documents you have submitted.</p>
 </section>
+
 <section class="portal-panel">
+
     <div class="panel-heading">
         <div>
             <h2>Uploaded Documents</h2>
-            <p>Your personal document records.</p>
+            <p>{{ document_count }} document(s) found.</p>
         </div>
+
         <a href="{% url 'customer_upload' %}" class="small-primary-btn">
             + Upload New
         </a>
     </div>
-    <div class="portal-empty">
-        <span>▤</span>
-        <h3>No Documents Found</h3>
-        <p>Your uploaded documents will appear here.</p>
-    </div>
+
+    <form method="GET" class="document-toolbar">
+        <input
+            type="search"
+            name="q"
+            placeholder="Search document or recipient..."
+            class="portal-search"
+            value="{{ search_query }}"
+        >
+
+        <button type="submit" class="primary-btn">
+            Search
+        </button>
+
+        <a href="{% url 'customer_documents' %}" class="secondary-btn">
+            Clear
+        </a>
+    </form>
+
+    {% if documents %}
+
+        <div class="document-list">
+
+            {% for document in documents %}
+
+                <div class="selected-file">
+
+                    <div class="document-info">
+
+                        <h3>{{ document.title }}</h3>
+
+                        <p>
+                            <strong>Filename:</strong>
+                            {{ document.original_filename|default:document.filename }}
+                        </p>
+
+                        <p>
+                            <strong>Sent to:</strong>
+                            {{ document.recipient.username }}
+                        </p>
+
+                        <p>
+                            <strong>Date uploaded:</strong>
+                            {{ document.created_at|date:"d M Y, H:i" }}
+                        </p>
+
+                        <p>
+                            <strong>Status:</strong>
+                            {{ document.get_status_display }}
+                        </p>
+
+                        <div class="document-actions">
+
+                            <a href="{% url 'document_download' document.id %}"
+                               class="primary-btn">
+                                Download
+                            </a>
+
+                            <form method="POST"
+                                  action="{% url 'customer_delete_document' document.id %}"
+                                  onsubmit="return confirm('Are you sure you want to delete this document?');">
+
+                                {% csrf_token %}
+
+                                <button type="submit" class="secondary-btn">
+                                    Delete
+                                </button>
+
+                            </form>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+    {% else %}
+
+        <div class="portal-empty">
+            <span>▤</span>
+            <h3>No Documents Found</h3>
+            <p>Your uploaded documents will appear here.</p>
+
+            <a href="{% url 'customer_upload' %}" class="primary-btn">
+                Upload Your First Document
+            </a>
+        </div>
+
+    {% endif %}
+
 </section>
+
 {% endblock %}

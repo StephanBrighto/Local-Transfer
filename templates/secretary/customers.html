@@ -1,0 +1,110 @@
+{% extends 'secretary/base.html' %}
+
+{% block title %}Customer Documents{% endblock %}
+{% block heading %}Customer Documents{% endblock %}
+
+{% block content %}
+
+<section class="page-intro">
+    <h1>Customer Documents</h1>
+    <p>View documents submitted by registered customers.</p>
+</section>
+
+<section class="portal-panel">
+
+    <div class="panel-heading">
+        <div>
+            <h2>Customer Files</h2>
+            <p>{{ document_count }} document(s) found.</p>
+        </div>
+    </div>
+
+    <form method="GET" class="document-toolbar">
+
+        <input
+            type="search"
+            name="q"
+            placeholder="Search customer or document..."
+            class="portal-search"
+            value="{{ search_query }}"
+        >
+
+        <select name="customer" class="portal-select">
+            <option value="">All Customers</option>
+
+            {% for customer in customers %}
+                <option value="{{ customer.id }}"
+                    {% if selected_customer == customer.id|stringformat:"s" %}selected{% endif %}>
+                    {{ customer.username }}
+                </option>
+            {% endfor %}
+        </select>
+
+        <button type="submit" class="primary-btn">
+            Search
+        </button>
+
+        <a href="{% url 'secretary_customers' %}" class="secondary-btn">
+            Clear
+        </a>
+
+    </form>
+
+    {% if documents %}
+
+        <div class="document-list">
+
+            {% for document in documents %}
+
+                <div class="selected-file">
+
+                    <div class="document-info">
+
+                        <h3>{{ document.title }}</h3>
+
+                        <p>
+                            <strong>Customer:</strong>
+                            {{ document.sender.username }}
+                        </p>
+
+                        <p>
+                            <strong>Filename:</strong>
+                            {{ document.original_filename|default:document.filename }}
+                        </p>
+
+                        <p>
+                            <strong>Date received:</strong>
+                            {{ document.created_at|date:"d M Y, H:i" }}
+                        </p>
+
+                        <p>
+                            <strong>Status:</strong>
+                            {{ document.get_status_display }}
+                        </p>
+
+                        <a href="{% url 'document_download' document.id %}"
+                           class="primary-btn">
+                            Download Document
+                        </a>
+
+                    </div>
+
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+    {% else %}
+
+        <div class="portal-empty">
+            <span>▤</span>
+            <h3>No Customer Documents</h3>
+            <p>Documents sent by registered customers will appear here.</p>
+        </div>
+
+    {% endif %}
+
+</section>
+
+{% endblock %}

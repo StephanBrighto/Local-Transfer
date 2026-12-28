@@ -1,48 +1,121 @@
 {% extends 'secretary/base.html' %}
+
 {% block title %}Send Documents{% endblock %}
 {% block heading %}Send Documents{% endblock %}
+
 {% block content %}
+
 <section class="page-intro">
     <h1>Send Documents to Customers</h1>
     <p>Share documents with registered LocalTransfer customers.</p>
 </section>
+
 <section class="portal-panel send-panel">
+
     <h2>Document Distribution</h2>
-    <p class="panel-description">Choose a recipient and the document you want to share.</p>
-    <form>
+
+    <p class="panel-description">
+        Choose a recipient and the document you want to share.
+    </p>
+
+    {% if messages %}
+        {% for message in messages %}
+            <div class="portal-message">
+                {{ message }}
+            </div>
+        {% endfor %}
+    {% endif %}
+
+    <form method="POST"
+          enctype="multipart/form-data">
+
         {% csrf_token %}
-        <label class="portal-form-label">Select Customer</label>
-        <select class="portal-form-control" required>
-            <option value="">Choose a customer</option>
-        </select>
-        <label class="portal-form-label">Document Title</label>
-        <input type="text" class="portal-form-control"
-               placeholder="Enter document title">
-        <label class="portal-form-label">Select Document</label>
-        <label for="secretary-file" class="portal-dropzone">
-            <span class="dropzone-icon">＋</span>
-            <strong>Choose a document</strong>
-            <small>Select the file you want to send.</small>
+
+        <label class="portal-form-label">
+            Select Customer
         </label>
-        <input type="file" id="secretary-file" hidden>
-        <div id="secretary-selected-file" class="selected-files"></div>
-        <button type="button" class="portal-primary-btn"
-                onclick="alert('Document sending will be activated when we connect the backend.')">
+
+        <select name="recipient"
+                class="portal-form-control"
+                required>
+
+            <option value="">Choose a customer</option>
+
+            {% for customer in customers %}
+                <option value="{{ customer.id }}">
+                    {{ customer.username }}
+                </option>
+            {% endfor %}
+
+        </select>
+
+        <label class="portal-form-label">
+            Document Title
+        </label>
+
+        <input type="text"
+               name="title"
+               class="portal-form-control"
+               placeholder="Enter document title"
+               required>
+
+        <label class="portal-form-label">
+            Select Document
+        </label>
+
+        <label for="secretary-file"
+               class="portal-dropzone">
+
+            <span class="dropzone-icon">＋</span>
+
+            <strong>Choose a document</strong>
+
+            <small>Select the file you want to send.</small>
+
+        </label>
+
+        <input type="file"
+               name="file"
+               id="secretary-file"
+               hidden
+               required>
+
+        <div id="secretary-selected-file"
+             class="selected-files"></div>
+
+        <button type="submit"
+                class="portal-primary-btn">
             Send Document
         </button>
+
     </form>
+
 </section>
+
 <script>
 const secretaryFile = document.getElementById('secretary-file');
-const secretarySelected = document.getElementById('secretary-selected-file');
+
+const secretarySelected = document.getElementById(
+    'secretary-selected-file'
+);
+
 secretaryFile.addEventListener('change', function () {
+
     secretarySelected.innerHTML = '';
+
     Array.from(this.files).forEach(file => {
-         const item = document.createElement('div');
+
+        const item = document.createElement('div');
+
         item.className = 'selected-file';
+
         item.textContent = '📄 ' + file.name;
+
         secretarySelected.appendChild(item);
+
     });
+
 });
 </script>
+
 {% endblock %}

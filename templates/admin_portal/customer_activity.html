@@ -1,0 +1,81 @@
+{% extends 'admin_portal/base.html' %}
+
+{% block title %}Customer Account Activity{% endblock %}
+{% block heading %}Customer Account Activity{% endblock %}
+
+{% block content %}
+
+<section class="page-intro">
+    <h1>Customer Account Information</h1>
+    <p>View account details and document activities.</p>
+</section>
+
+<section class="portal-panel">
+    <h2>Account Information</h2>
+
+    <p><strong>Username:</strong> {{ customer.username }}</p>
+    <p><strong>Email:</strong> {{ customer.email|default:"Not provided" }}</p>
+    <p><strong>First Name:</strong> {{ customer.first_name|default:"Not provided" }}</p>
+    <p><strong>Last Name:</strong> {{ customer.last_name|default:"Not provided" }}</p>
+    <p><strong>Date Joined:</strong> {{ customer.date_joined|date:"d M Y, H:i" }}</p>
+    <p><strong>Last Login:</strong> {{ customer.last_login|date:"d M Y, H:i"|default:"Never logged in" }}</p>
+    <p><strong>Status:</strong>
+        {% if customer.is_active %}Active{% else %}Inactive{% endif %}
+    </p>
+</section>
+
+<section class="portal-panel">
+    <h2>Documents Sent</h2>
+    <p>Documents uploaded by this customer.</p>
+
+    {% for document in documents_sent %}
+    <div class="selected-file">
+        <h3>{{ document.title }}</h3>
+        <p><strong>Filename:</strong> {{ document.original_filename }}</p>
+        <p><strong>Sent to:</strong> {{ document.recipient.username }}</p>
+        <p><strong>Date:</strong> {{ document.created_at|date:"d M Y, H:i" }}</p>
+        <p><strong>Status:</strong> {{ document.get_status_display }}</p>
+
+        <a href="{% url 'document_download' document.id %}" class="primary-btn">
+            Download Document
+        </a>
+    </div>
+    {% empty %}
+    <p>No documents sent by this customer.</p>
+    {% endfor %}
+</section>
+
+<section class="portal-panel">
+    <h2>Documents Received</h2>
+    <p>Documents sent to this customer.</p>
+
+    {% for document in documents_received %}
+    <div class="selected-file">
+        <h3>{{ document.title }}</h3>
+        <p><strong>Filename:</strong> {{ document.original_filename }}</p>
+        <p><strong>From:</strong>
+            {% if document.sender %}
+                {{ document.sender.username }}
+            {% elif document.visitor_name %}
+                {{ document.visitor_name }}
+            {% else %}
+                Visitor
+            {% endif %}
+        </p>
+        <p><strong>Date:</strong> {{ document.created_at|date:"d M Y, H:i" }}</p>
+        <p><strong>Status:</strong> {{ document.get_status_display }}</p>
+
+        <a href="{% url 'document_download' document.id %}" class="primary-btn">
+            Download Document
+        </a>
+    </div>
+    {% empty %}
+    <p>No documents received by this customer.</p>
+    {% endfor %}
+</section>
+
+<a href="{% url 'admin_customers' %}" class="secondary-btn">
+    Back to Customers
+</a>
+
+{% endblock %}

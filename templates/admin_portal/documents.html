@@ -1,0 +1,138 @@
+{% extends 'admin_portal/base.html' %}
+
+{% block title %}All Documents{% endblock %}
+{% block heading %}All Documents{% endblock %}
+
+{% block content %}
+
+<section class="page-intro">
+    <h1>System Documents</h1>
+    <p>View and manage document records across LocalTransfer.</p>
+</section>
+
+<section class="portal-panel">
+
+    <div class="panel-heading">
+        <div>
+            <h2>All Document Records</h2>
+            <p>
+                {{ document_count }} document(s) found in the system.
+            </p>
+        </div>
+    </div>
+
+    <form method="GET" class="document-toolbar">
+
+        <input
+            type="search"
+            name="q"
+            class="portal-search"
+            placeholder="Search title, filename or user..."
+            value="{{ search_query }}"
+        >
+
+        <select name="type" class="portal-select">
+
+            <option value="">All Document Types</option>
+
+            <option value="pdf"
+                {% if selected_type == "pdf" %}selected{% endif %}>
+                PDF
+            </option>
+
+            <option value="word"
+                {% if selected_type == "word" %}selected{% endif %}>
+                Word
+            </option>
+
+            <option value="excel"
+                {% if selected_type == "excel" %}selected{% endif %}>
+                Excel
+            </option>
+
+            <option value="images"
+                {% if selected_type == "images" %}selected{% endif %}>
+                Images
+            </option>
+
+        </select>
+
+        <button type="submit" class="portal-primary-btn">
+            Search / Filter
+        </button>
+
+        <a href="{% url 'admin_documents' %}"
+           class="secondary-btn">
+            Clear
+        </a>
+
+    </form>
+
+    {% for document in documents %}
+
+        <div class="selected-file">
+
+            <div class="document-info">
+
+                <strong>{{ document.title }}</strong>
+
+                <p>
+                    Filename: {{ document.original_filename }}
+                </p>
+
+                <small>
+                    From:
+
+                    {% if document.is_visitor_upload %}
+                        {{ document.visitor_name }} (Visitor)
+                    {% elif document.sender %}
+                        {{ document.sender.username }}
+                    {% else %}
+                        Unknown sender
+                    {% endif %}
+                </small>
+
+                <br>
+
+                <small>
+                    To: {{ document.recipient.username }}
+                </small>
+
+                <br>
+
+                <small>
+                    Date: {{ document.created_at|date:"d M Y, H:i" }}
+                </small>
+
+                <br>
+
+                <small>
+                    Status: {{ document.get_status_display }}
+                </small>
+
+            </div>
+
+            <div class="document-actions">
+
+                <a href="{% url 'document_download' document.id %}"
+                   class="primary-btn">
+                    Download
+                </a>
+
+            </div>
+
+        </div>
+
+    {% empty %}
+
+        <div class="portal-empty">
+            <span>▤</span>
+            <h3>No Documents Available</h3>
+            <p>No documents match your search or filter.</p>
+        </div>
+
+    {% endfor %}
+
+</section>
+
+{% endblock %}

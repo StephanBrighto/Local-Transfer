@@ -8,6 +8,7 @@
     <link rel="stylesheet" href="{% static 'css/style.css' %}">
 </head>
 <body>
+
 <nav class="navbar">
     <div class="nav-brand">
         <div class="brand-icon">LT</div>
@@ -15,7 +16,9 @@
     </div>
     <a href="{% url 'login' %}" class="nav-link">Back to Login</a>
 </nav>
+
 <main class="dashboard-container">
+
     <div class="welcome-section">
         <span class="status-label">VISITOR ACCESS</span>
         <h1>Welcome, Visitor!</h1>
@@ -24,30 +27,81 @@
             through our local network.
         </p>
     </div>
+
     <section class="upload-card">
+
         <div class="upload-icon">☁️</div>
         <h2>Upload Your Documents</h2>
         <p>
             Select the documents you want to send.
             Multiple files are supported.
         </p>
-        <form>
+
+        {% if messages %}
+            {% for message in messages %}
+                <div class="message {{ message.tags }}">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        {% endif %}
+
+        <form method="POST" enctype="multipart/form-data">
             {% csrf_token %}
+
+            <label for="visitor-name">Your Full Name</label>
+            <input
+                type="text"
+                id="visitor-name"
+                name="visitor_name"
+                placeholder="Enter your full name"
+                required
+            >
+
+            <label for="visitor-contact">Phone Number or Email</label>
+            <input
+                type="text"
+                id="visitor-contact"
+                name="visitor_contact"
+                placeholder="Enter your contact information"
+            >
+
+            <label for="recipient">Select Secretary</label>
+            <select id="recipient" name="recipient" required>
+                <option value="">Choose a secretary</option>
+
+                {% for secretary in secretaries %}
+                    <option value="{{ secretary.id }}">
+                        {{ secretary.username }}
+                    </option>
+                {% endfor %}
+            </select>
+
             <label for="visitor-files" class="upload-area">
                 <span class="large-icon">＋</span>
                 <strong>Choose Files</strong>
                 <span>Click here to select your documents</span>
                 <small>PDF, Word, Excel, PowerPoint and Images</small>
             </label>
-            <input type="file" id="visitor-files"
-                   name="files" multiple hidden>
+
+            <input
+                type="file"
+                id="visitor-files"
+                name="files"
+                multiple
+                hidden
+                required
+                accept=".pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.jpg,.jpeg,.png,.gif,.webp"
+            >
+
             <div id="visitor-file-list" class="file-list"></div>
-            <button type="button" class="primary-btn"
-                    onclick="alert('Upload functionality will be connected in the next development stage.')">
+
+            <button type="submit" class="primary-btn">
                 Send Documents
             </button>
+
         </form>
     </section>
+
     <div class="information-card">
         <span>🔒</span>
         <div>
@@ -58,15 +112,20 @@
             </p>
         </div>
     </div>
+
 </main>
+
 <footer class="main-footer">
     © 2026 LocalTransfer. All rights reserved.
 </footer>
+
 <script>
 const visitorInput = document.getElementById('visitor-files');
 const visitorList = document.getElementById('visitor-file-list');
+
 visitorInput.addEventListener('change', function () {
     visitorList.innerHTML = '';
+
     Array.from(this.files).forEach(file => {
         const item = document.createElement('div');
         item.className = 'file-item';
@@ -75,5 +134,6 @@ visitorInput.addEventListener('change', function () {
     });
 });
 </script>
+
 </body>
 </html>

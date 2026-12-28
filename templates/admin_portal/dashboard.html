@@ -53,14 +53,77 @@
     </div>
 </section>
 <section class="portal-panel">
+
+    <div class="panel-heading">
+        <div>
+            <h2>Recent Document Activity</h2>
+            <p>The five latest documents submitted or shared.</p>
+        </div>
+
+        <a href="{% url 'admin_documents' %}">
+            View All
+        </a>
+    </div>
+
+    {% for document in recent_documents %}
+
+        <div class="selected-file">
+
+            <div>
+                <strong>{{ document.title }}</strong>
+
+                <p>{{ document.original_filename }}</p>
+
+                <small>
+                    From:
+                    {% if document.is_visitor_upload %}
+                        {{ document.visitor_name }} (Visitor)
+                    {% elif document.sender %}
+                        {{ document.sender.username }}
+                    {% else %}
+                        Unknown sender
+                    {% endif %}
+                </small>
+
+                <br>
+
+                <small>
+                    To: {{ document.recipient.username }}
+                </small>
+
+                <br>
+
+                <small>
+                    {{ document.created_at|date:"d M Y, H:i" }}
+                </small>
+            </div>
+
+        </div>
+
+    {% empty %}
+
+        <div class="portal-empty">
+            <h3>No Recent Activity</h3>
+            <p>Documents will appear here when users send them.</p>
+        </div>
+
+    {% endfor %}
+
+</section>
+
+<section class="portal-panel">
+
     <h2>System Status</h2>
+
     <div class="system-status">
         <span class="status-dot"></span>
         <strong>LocalTransfer Interface Active</strong>
     </div>
+
     <p class="panel-description">
-        System activity monitoring and document statistics will be connected
-        to the database in the backend development stage.
+        Document records and account statistics are connected
+        to the LocalTransfer database.
     </p>
+
 </section>
 {% endblock %}

@@ -1,33 +1,123 @@
 {% extends 'admin_portal/base.html' %}
+
 {% block title %}Document History{% endblock %}
 {% block heading %}Document History{% endblock %}
+
 {% block content %}
+
 <section class="page-intro">
     <h1>System Document History</h1>
-    <p>Monitor document activities performed throughout the system.</p>
+    <p>View and monitor document activities throughout LocalTransfer.</p>
 </section>
+
 <section class="portal-panel">
+
     <div class="panel-heading">
         <div>
             <h2>Activity Records</h2>
-            <p>System-wide document activity.</p>
+            <p>{{ history_count }} document record(s) found.</p>
         </div>
     </div>
-    <div class="document-toolbar">
-        <input type="search" class="portal-search"
-               placeholder="Search activity...">
-        <select class="portal-select">
-            <option>All Activities</option>
-            <option>Upload</option>
-            <option>Download</option>
-            <option>Send</option>
-            <option>Delete</option>
+
+    <form method="GET" class="document-toolbar">
+
+        <input
+            type="search"
+            name="q"
+            class="portal-search"
+            placeholder="Search activity..."
+            value="{{ search_query }}"
+        >
+
+        <select name="activity" class="portal-select">
+            <option value="">All Activities</option>
+
+            <option value="upload"
+                {% if selected_activity == "upload" %}selected{% endif %}>
+                Visitor Upload
+            </option>
+
+            <option value="send"
+                {% if selected_activity == "send" %}selected{% endif %}>
+                Sent Documents
+            </option>
         </select>
-    </div>
-    <div class="portal-empty">
-        <span>◷</span>
-        <h3>No History Records</h3>
-        <p>System activity records will appear here.</p>
-    </div>
+
+        <button type="submit" class="primary-btn">
+            Search
+        </button>
+
+        <a href="{% url 'admin_history' %}" class="secondary-btn">
+            Clear
+        </a>
+
+    </form>
+
+    {% if documents %}
+
+        <div class="document-list">
+
+            {% for document in documents %}
+
+                <div class="selected-file">
+
+                    <div class="document-info">
+
+                        <h3>{{ document.title }}</h3>
+
+                        <p>
+                            Filename:
+                            {{ document.original_filename|default:document.filename }}
+                        </p>
+
+                        <p>
+                            Activity:
+                            {% if document.is_visitor_upload %}
+                                Visitor Upload
+                            {% else %}
+                                Document Sent
+                            {% endif %}
+                        </p>
+
+                        <p>
+                            From:
+                            {% if document.sender %}
+                                {{ document.sender.username }}
+                            {% else %}
+                                {{ document.visitor_name|default:"Visitor" }}
+                            {% endif %}
+                        </p>
+
+                        <p>
+                            To: {{ document.recipient.username }}
+                        </p>
+
+                        <p>
+                            Date: {{ document.created_at|date:"d M Y, H:i" }}
+                        </p>
+
+                        <p>
+                            Status: {{ document.get_status_display }}
+                        </p>
+
+                    </div>
+
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+    {% else %}
+
+        <div class="portal-empty">
+            <span>◷</span>
+            <h3>No History Records</h3>
+            <p>No document records match your search.</p>
+        </div>
+
+    {% endif %}
+
 </section>
+
 {% endblock %}

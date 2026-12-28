@@ -1,41 +1,56 @@
 {% extends 'admin_portal/base.html' %}
+
 {% block title %}Manage Customers{% endblock %}
 {% block heading %}Manage Customers{% endblock %}
+
 {% block content %}
+
 <section class="page-intro">
     <h1>Customer Management</h1>
-    <p>View and manage registered customer accounts.</p>
+    <p>View customer accounts and their document activities.</p>
 </section>
+
 <section class="portal-panel">
+
     <div class="panel-heading">
         <div>
             <h2>Registered Customers</h2>
-            <p>Customer accounts in LocalTransfer.</p>
+            <p>{{ customers|length }} customer account(s).</p>
         </div>
     </div>
-    <div class="document-toolbar">
-        <input type="search" class="portal-search"
-               placeholder="Search customers...">
-    </div>
+
     <div class="admin-table-wrapper">
         <table class="admin-table">
             <thead>
                 <tr>
                     <th>Username</th>
                     <th>Email</th>
+                    <th>Documents Sent</th>
+                    <th>Documents Received</th>
                     <th>Status</th>
+                    <th>Activity</th>
                 </tr>
             </thead>
+
             <tbody>
                 {% for customer in customers %}
                 <tr>
                     <td>{{ customer.username }}</td>
                     <td>{{ customer.email|default:"Not provided" }}</td>
-                    <td><span class="table-status">Registered</span></td>
+                    <td>{{ customer.documents_sent_count }}</td>
+                    <td>{{ customer.documents_received_count }}</td>
+                    <td>
+                        {% if customer.is_active %}Active{% else %}Inactive{% endif %}
+                    </td>
+                    <td>
+                        <a href="{% url 'admin_customer_activity' customer.id %}">
+                            View Account
+                        </a>
+                    </td>
                 </tr>
                 {% empty %}
                 <tr>
-                    <td colspan="3" class="table-empty">
+                    <td colspan="6" class="table-empty">
                         No customer accounts found.
                     </td>
                 </tr>
@@ -43,5 +58,7 @@
             </tbody>
         </table>
     </div>
+
 </section>
+
 {% endblock %}
